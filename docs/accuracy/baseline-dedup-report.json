@@ -1,0 +1,19 @@
+{
+  "input": "baseline-raw-openrouter.json",
+  "before_deduplication_count": 5,
+  "after_deduplication_count": 4,
+  "suppressed": [
+    {
+      "label": "milk carton",
+      "reason": "same-label vertically aligned near-duplicate",
+      "pair_iou": 0.2012
+    }
+  ],
+  "retained_overlap": [
+    {
+      "labels": ["banana", "leftover container"],
+      "pair_iou": 0.251,
+      "reason": "different labels and visually distinct objects; below cross-label NMS threshold"
+    }
+  ]
+}

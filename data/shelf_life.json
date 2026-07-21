@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "name": "USDA FSIS FoodKeeper Data",
+    "source_url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+    "catalog_url": "https://catalog-beta.data.gov/dataset/fsis-foodkeeper-data",
+    "snapshot_url": "https://web.archive.org/web/20221109005138id_/https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+    "source_version": "FMA-Data-v128.xlsx",
+    "license": "CC0-1.0",
+    "retrieved_at": "2026-07-21"
+  },
+  "entries": {
+    "milk carton": {
+      "aliases": ["milk", "milk bag", "milk bottle", "dairy milk", "plain milk", "flavored milk"],
+      "minimum_days": null,
+      "maximum_days": null,
+      "clock_start": "package_use_by_date",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 27,
+        "product": "Milk — plain or flavored",
+        "field": "Refrigerate_Metric",
+        "raw_guidance": "Package use-by date"
+      }
+    },
+    "egg": {
+      "aliases": ["eggs", "egg carton", "shell eggs", "eggs in shell"],
+      "minimum_days": 21,
+      "maximum_days": 35,
+      "clock_start": "purchase_or_fridge_entry",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 21,
+        "product": "Eggs — in shell",
+        "field": "DOP_Refrigerate",
+        "raw_guidance": "3–5 weeks"
+      }
+    },
+    "yogurt": {
+      "aliases": ["yoghurt", "yogurt cup", "yoghurt cup"],
+      "minimum_days": 7,
+      "maximum_days": 14,
+      "clock_start": "purchase_or_fridge_entry",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 33,
+        "product": "Yogurt",
+        "field": "DOP_Refrigerate",
+        "raw_guidance": "1–2 weeks"
+      }
+    },
+    "cheese": {
+      "aliases": ["cream cheese", "cottage cheese", "soft cheese", "quark", "curd cheese", "cheese tub"],
+      "minimum_days": 14,
+      "maximum_days": 14,
+      "clock_start": "purchase_or_fridge_entry",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 10,
+        "product": "Cream cheese",
+        "field": "DOP_Refrigerate",
+        "raw_guidance": "2 weeks"
+      }
+    },
+    "butter": {
+      "aliases": ["butter block", "butter tub"],
+      "minimum_days": 30,
+      "maximum_days": 60,
+      "clock_start": "purchase_or_fridge_entry",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 1,
+        "product": "Butter",
+        "field": "DOP_Refrigerate",
+        "raw_guidance": "1–2 months"
+      }
+    },
+    "apple": {
+      "aliases": ["apples", "red apple", "green apple"],
+      "minimum_days": 28,
+      "maximum_days": 42,
+      "clock_start": "purchase_or_fridge_entry",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 248,
+        "product": "Apples",
+        "field": "DOP_Refrigerate",
+        "raw_guidance": "4–6 weeks"
+      }
+    },
+    "orange": {
+      "aliases": ["oranges", "citrus fruit", "mandarin", "tangerine", "clementine"],
+      "minimum_days": 10,
+      "maximum_days": 21,
+      "clock_start": "purchase_or_fridge_entry",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 256,
+        "product": "Citrus fruit",
+        "field": "DOP_Refrigerate",
+        "raw_guidance": "10–21 days"
+      }
+    },
+    "banana": {
+      "aliases": ["bananas", "ripe banana", "banana bunch"],
+      "minimum_days": 3,
+      "maximum_days": 3,
+      "clock_start": "ripe_and_refrigerated",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 251,
+        "product": "Bananas",
+        "field": "Refrigerate",
+        "raw_guidance": "3 days once ripe; skin will blacken"
+      }
+    },
+    "tomato": {
+      "aliases": ["tomatoes", "fresh tomato"],
+      "minimum_days": 7,
+      "maximum_days": 7,
+      "clock_start": "ripe",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 306,
+        "product": "Tomatoes",
+        "field": "Pantry_tips",
+        "raw_guidance": "Until ripe, then 7 days; USDA recommends pantry storage"
+      }
+    },
+    "cucumber": {
+      "aliases": ["cucumbers", "fresh cucumber"],
+      "minimum_days": 4,
+      "maximum_days": 6,
+      "clock_start": "purchase_or_fridge_entry",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 283,
+        "product": "Cucumbers",
+        "field": "DOP_Refrigerate",
+        "raw_guidance": "4–6 days"
+      }
+    },
+    "leafy vegetables": {
+      "aliases": ["leafy greens", "lettuce", "spinach", "salad greens", "bagged greens"],
+      "minimum_days": 3,
+      "maximum_days": 7,
+      "clock_start": "purchase_or_fridge_entry",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 291,
+        "product": "Lettuce — leaf, spinach",
+        "field": "DOP_Refrigerate",
+        "raw_guidance": "3–7 days"
+      }
+    },
+    "leftover container": {
+      "aliases": ["leftovers", "leftover food", "food storage container", "meal prep container", "cooked leftovers"],
+      "minimum_days": 3,
+      "maximum_days": 4,
+      "clock_start": "cooked_or_fridge_entry",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 173,
+        "product": "Leftovers — with meat, fish, poultry, or egg",
+        "field": "Refrigerate",
+        "raw_guidance": "3–4 days"
+      }
+    },
+    "juice bottle": {
+      "aliases": ["juice", "fruit juice", "juice carton", "juice box", "orange juice"],
+      "minimum_days": 8,
+      "maximum_days": 12,
+      "clock_start": "opened",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 404,
+        "product": "Fruit juice in cartons, fruit drinks, punch",
+        "field": "Refrigerate_After_Opening",
+        "raw_guidance": "8–12 days"
+      }
+    },
+    "berries": {
+      "aliases": ["berry", "strawberry", "strawberries", "raspberry", "raspberries", "berry container", "berry clamshell"],
+      "minimum_days": 2,
+      "maximum_days": 3,
+      "clock_start": "purchase_or_fridge_entry",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 481,
+        "product": "Strawberries",
+        "field": "DOP_Refrigerate",
+        "raw_guidance": "2–3 days"
+      }
+    },
+    "ketchup": {
+      "aliases": ["ketchup bottle", "catsup", "tomato ketchup", "chili sauce bottle"],
+      "minimum_days": 180,
+      "maximum_days": 180,
+      "clock_start": "opened",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 348,
+        "product": "Ketchup, cocktail, or chili sauce",
+        "field": "Refrigerate_After_Opening",
+        "raw_guidance": "6 months (quality guidance)"
+      }
+    },
+    "bell peppers": {
+      "aliases": ["pepper", "peppers", "bell pepper", "sweet pepper", "sweet peppers", "bagged bell peppers"],
+      "minimum_days": 4,
+      "maximum_days": 14,
+      "clock_start": "purchase_or_fridge_entry",
+      "source": {
+        "dataset": "USDA FSIS FoodKeeper",
+        "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+        "record_id": 296,
+        "product": "Peppers",
+        "field": "DOP_Refrigerate",
+        "raw_guidance": "4–14 days"
+      }
+    }
+  }
+}

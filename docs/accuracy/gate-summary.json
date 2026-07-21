@@ -1,0 +1,135 @@
+{
+  "ground_truth_counts": {
+    "banana": 1,
+    "bell peppers": 1,
+    "berries": 1,
+    "cheese": 1,
+    "ketchup": 1,
+    "leftover container": 1,
+    "milk carton": 2
+  },
+  "image": "sample-0020-phone.jpg",
+  "image_sha256": "0b483cab7dc86f259d83dd2b119a6ee8c556cd464b1b5d0f8e8cd5a518469c56",
+  "model": "google/gemini-2.5-flash",
+  "scoring": "manual spatial instance adjudication; provider box counts and historical quantity expansion are reported separately",
+  "runs": [
+    {
+      "provider_boxes_after_nms": 5,
+      "provider_boxes_before_nms": 5,
+      "predicted_instances_after_quantity": 7,
+      "excess_or_unmatched": {
+        "lemon": 1,
+        "leftover container (mislocalized over berries)": 1,
+        "milk carton": 1
+      },
+      "false_negative": 4,
+      "false_positive": 3,
+      "misses": {
+        "bell peppers": 1,
+        "berries": 1,
+        "ketchup": 1,
+        "leftover container": 1
+      },
+      "observed_counts": {
+        "banana": 1,
+        "cheese": 1,
+        "leftover container": 1,
+        "lemon": 1,
+        "milk carton": 3
+      },
+      "precision": 0.5714285714285714,
+      "recall": 0.5,
+      "run": 1,
+      "status": "ok",
+      "true_positive": 4
+    },
+    {
+      "provider_boxes_after_nms": 4,
+      "provider_boxes_before_nms": 4,
+      "predicted_instances_after_quantity": 6,
+      "excess_or_unmatched": {
+        "leftover container (mislocalized over berries)": 1,
+        "milk carton": 1
+      },
+      "false_negative": 4,
+      "false_positive": 2,
+      "misses": {
+        "bell peppers": 1,
+        "berries": 1,
+        "ketchup": 1,
+        "leftover container": 1
+      },
+      "observed_counts": {
+        "banana": 1,
+        "cheese": 1,
+        "leftover container": 1,
+        "milk carton": 3
+      },
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "run": 2,
+      "status": "ok",
+      "true_positive": 4
+    },
+    {
+      "provider_boxes_after_nms": 5,
+      "provider_boxes_before_nms": 5,
+      "predicted_instances_after_quantity": 7,
+      "excess_or_unmatched": {
+        "lemon": 1,
+        "leftover container (mislocalized over berries)": 1,
+        "milk carton": 1
+      },
+      "false_negative": 4,
+      "false_positive": 3,
+      "misses": {
+        "bell peppers": 1,
+        "berries": 1,
+        "ketchup": 1,
+        "leftover container": 1
+      },
+      "observed_counts": {
+        "banana": 1,
+        "cheese": 1,
+        "leftover container": 1,
+        "lemon": 1,
+        "milk carton": 3
+      },
+      "precision": 0.5714285714285714,
+      "recall": 0.5,
+      "run": 3,
+      "status": "ok",
+      "true_positive": 4
+    }
+  ],
+  "runs_requested": 3,
+  "runs_successful": 3,
+  "variance": {
+    "provider_boxes_after_nms_mean": 4.666666666666667,
+    "provider_boxes_after_nms_population_stdev": 0.4714045207910317,
+    "provider_boxes_after_nms": [
+      5,
+      4,
+      5
+    ],
+    "provider_boxes_before_nms": [
+      5,
+      4,
+      5
+    ],
+    "mean_pairwise_label_jaccard": 0.8666666666666667,
+    "pairwise_label_jaccard": [
+      0.8,
+      1.0,
+      0.8
+    ],
+    "precision_range": [
+      0.5714285714285714,
+      0.6666666666666666
+    ],
+    "recall_range": [
+      0.5,
+      0.5
+    ]
+  }
+}

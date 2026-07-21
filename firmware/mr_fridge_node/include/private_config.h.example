@@ -1,0 +1,28 @@
+#pragma once
+
+// Copy to private_config.h (ignored by git) and fill locally. Never commit it.
+#define MRF_WIFI_SSID "your-hotspot-or-wifi"
+#define MRF_WIFI_PASSWORD "replace-me"
+#define MRF_HUB_BASE_URL "http://192.0.2.10:8080"
+#define MRF_ACCESS_TOKEN "<replace-with-hub-access-token>"
+#define MRF_CAMERA_TOKEN "<replace-with-separate-camera-token>"
+
+// For a TLS hub, use https:// above and install its issuing CA. The firmware
+// intentionally refuses HTTPS without validation.
+// #define MRF_HUB_CA_CERT R"PEM(
+// -----BEGIN CERTIFICATE-----
+// ...
+// -----END CERTIFICATE-----
+// )PEM"
+
+// Installation-specific orientation/pin overrides may go here after the
+// carrier schematic has been verified.
+// #define MRF_CAMERA_VFLIP 1
+// #define MRF_CAMERA_HMIRROR 0
+// #define MRF_DOOR_REED_PIN 14
+
+// Temporary USB-powered refrigerator test with no door sensor wired. This
+// continuously captures/uploads and must never be used for a battery build.
+// #define MRF_ALWAYS_ON_TEST_MODE 1
+// #define MRF_DISABLE_DEEP_SLEEP 1
+// #define MRF_CAMERA_MAX_SESSION_SECONDS 0UL

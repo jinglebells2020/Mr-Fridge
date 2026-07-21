@@ -1,0 +1,1 @@
+"""GPU-hosted LocateAnything adapter."""

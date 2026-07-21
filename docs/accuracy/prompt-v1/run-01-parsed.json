@@ -1,0 +1,110 @@
+[
+  {
+    "box": {
+      "x1": 0.59,
+      "x2": 1.0,
+      "y1": 0.0,
+      "y2": 0.42
+    },
+    "confidence": 0.8,
+    "estimated_days_remaining": null,
+    "estimated_purchase_date": null,
+    "label": "milk carton",
+    "observed_name": "milk carton",
+    "quantity": 3,
+    "shelf_life_source": {
+      "clock_start": "package_use_by_date",
+      "dataset": "USDA FSIS FoodKeeper",
+      "field": "Refrigerate_Metric",
+      "maximum_days": null,
+      "minimum_days": null,
+      "product": "Milk \u2014 plain or flavored",
+      "raw_guidance": "Package use-by date",
+      "record_id": 27,
+      "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json"
+    },
+    "spoilage_risk": "unknown",
+    "unit": "carton"
+  },
+  {
+    "box": {
+      "x1": 0.0,
+      "x2": 0.42,
+      "y1": 0.62,
+      "y2": 0.89
+    },
+    "confidence": 0.9,
+    "estimated_days_remaining": 0,
+    "estimated_purchase_date": "2026-07-18",
+    "label": "banana",
+    "observed_name": "banana",
+    "quantity": 1,
+    "shelf_life_source": {
+      "clock_start": "ripe_and_refrigerated",
+      "dataset": "USDA FSIS FoodKeeper",
+      "field": "Refrigerate",
+      "maximum_days": 3,
+      "minimum_days": 3,
+      "product": "Bananas",
+      "raw_guidance": "3 days once ripe; skin will blacken",
+      "record_id": 251,
+      "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json"
+    },
+    "spoilage_risk": "high",
+    "unit": "unit"
+  },
+  {
+    "box": {
+      "x1": 0.36,
+      "x2": 0.79,
+      "y1": 0.67,
+      "y2": 1.0
+    },
+    "confidence": 0.9,
+    "estimated_days_remaining": null,
+    "estimated_purchase_date": null,
+    "label": "cheese",
+    "observed_name": "cream cheese",
+    "quantity": 1,
+    "shelf_life_source": {
+      "clock_start": "purchase_or_fridge_entry",
+      "dataset": "USDA FSIS FoodKeeper",
+      "field": "DOP_Refrigerate",
+      "maximum_days": 14,
+      "minimum_days": 14,
+      "product": "Cream cheese",
+      "raw_guidance": "2 weeks",
+      "record_id": 10,
+      "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json"
+    },
+    "spoilage_risk": "unknown",
+    "unit": "container"
+  },
+  {
+    "box": {
+      "x1": 0.0,
+      "x2": 0.33,
+      "y1": 0.83,
+      "y2": 1.0
+    },
+    "confidence": 0.8,
+    "estimated_days_remaining": null,
+    "estimated_purchase_date": null,
+    "label": "leftover container",
+    "observed_name": "leftover container",
+    "quantity": 1,
+    "shelf_life_source": {
+      "clock_start": "cooked_or_fridge_entry",
+      "dataset": "USDA FSIS FoodKeeper",
+      "field": "Refrigerate",
+      "maximum_days": 4,
+      "minimum_days": 3,
+      "product": "Leftovers \u2014 with meat, fish, poultry, or egg",
+      "raw_guidance": "3\u20134 days",
+      "record_id": 173,
+      "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json"
+    },
+    "spoilage_risk": "unknown",
+    "unit": "container"
+  }
+]

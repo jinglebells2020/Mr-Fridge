@@ -1,0 +1,121 @@
+{
+  "ground_truth_counts": {
+    "banana": 1,
+    "bell peppers": 1,
+    "berries": 1,
+    "cheese": 1,
+    "ketchup": 1,
+    "leftover container": 1,
+    "milk carton": 2
+  },
+  "image": "sample-0020-phone.jpg",
+  "image_sha256": "0b483cab7dc86f259d83dd2b119a6ee8c556cd464b1b5d0f8e8cd5a518469c56",
+  "model": "google/gemini-2.5-flash",
+  "runs": [
+    {
+      "after_deduplication_count": 4,
+      "before_deduplication_count": 4,
+      "excess_or_unmatched": {
+        "milk carton": 1
+      },
+      "false_negative": 3,
+      "false_positive": 1,
+      "misses": {
+        "bell peppers": 1,
+        "berries": 1,
+        "ketchup": 1
+      },
+      "observed_counts": {
+        "banana": 1,
+        "cheese": 1,
+        "leftover container": 1,
+        "milk carton": 3
+      },
+      "precision": 0.8333333333333334,
+      "recall": 0.625,
+      "run": 1,
+      "status": "ok",
+      "true_positive": 5
+    },
+    {
+      "after_deduplication_count": 4,
+      "before_deduplication_count": 4,
+      "excess_or_unmatched": {
+        "milk carton": 1
+      },
+      "false_negative": 3,
+      "false_positive": 1,
+      "misses": {
+        "bell peppers": 1,
+        "berries": 1,
+        "ketchup": 1
+      },
+      "observed_counts": {
+        "banana": 1,
+        "cheese": 1,
+        "leftover container": 1,
+        "milk carton": 3
+      },
+      "precision": 0.8333333333333334,
+      "recall": 0.625,
+      "run": 2,
+      "status": "ok",
+      "true_positive": 5
+    },
+    {
+      "after_deduplication_count": 4,
+      "before_deduplication_count": 4,
+      "excess_or_unmatched": {
+        "milk carton": 1
+      },
+      "false_negative": 3,
+      "false_positive": 1,
+      "misses": {
+        "bell peppers": 1,
+        "berries": 1,
+        "ketchup": 1
+      },
+      "observed_counts": {
+        "banana": 1,
+        "cheese": 1,
+        "leftover container": 1,
+        "milk carton": 3
+      },
+      "precision": 0.8333333333333334,
+      "recall": 0.625,
+      "run": 3,
+      "status": "ok",
+      "true_positive": 5
+    }
+  ],
+  "runs_requested": 3,
+  "runs_successful": 3,
+  "variance": {
+    "after_count_mean": 4,
+    "after_count_population_stdev": 0.0,
+    "after_deduplication_counts": [
+      4,
+      4,
+      4
+    ],
+    "before_deduplication_counts": [
+      4,
+      4,
+      4
+    ],
+    "mean_pairwise_label_jaccard": 1.0,
+    "pairwise_label_jaccard": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "precision_range": [
+      0.8333333333333334,
+      0.8333333333333334
+    ],
+    "recall_range": [
+      0.625,
+      0.625
+    ]
+  }
+}

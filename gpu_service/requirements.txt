@@ -1,0 +1,6 @@
+# Install `pip install -e /path/to/Eagle/Embodied` first; it supplies
+# locateanything_worker and the pinned CUDA/model dependencies.
+fastapi>=0.116
+python-multipart>=0.0.20
+pillow>=11
+uvicorn>=0.35

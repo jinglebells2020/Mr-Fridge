@@ -1,0 +1,54 @@
+{
+  "detections": [
+    {
+      "label": "milk carton",
+      "confidence": 0.85,
+      "box": {
+        "x1": 0.606,
+        "y1": 0.299,
+        "x2": 0.74,
+        "y2": 0.46
+      }
+    },
+    {
+      "label": "milk carton",
+      "confidence": 0.85,
+      "box": {
+        "x1": 0.606,
+        "y1": 0.406,
+        "x2": 0.74,
+        "y2": 0.567
+      }
+    },
+    {
+      "label": "banana",
+      "confidence": 0.9,
+      "box": {
+        "x1": 0.002,
+        "y1": 0.69,
+        "x2": 0.406,
+        "y2": 0.949
+      }
+    },
+    {
+      "label": "cheese",
+      "confidence": 0.8,
+      "box": {
+        "x1": 0.398,
+        "y1": 0.69,
+        "x2": 0.76,
+        "y2": 0.949
+      }
+    },
+    {
+      "label": "leftover container",
+      "confidence": 0.7,
+      "box": {
+        "x1": 0.002,
+        "y1": 0.85,
+        "x2": 0.306,
+        "y2": 1
+      }
+    }
+  ]
+}

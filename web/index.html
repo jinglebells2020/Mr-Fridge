@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f4ee" />
+    <meta
+      name="description"
+      content="Mr. Fridge tracks fridge events, inventory, and grocery plans without keeping the camera on all day."
+    />
+    <title>Mr. Fridge — Kitchen overview</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css?v=20260722-2" />
+    <link rel="stylesheet" href="/theme.css?v=20260722-1" />
+    <script src="/app.js?v=20260722-2" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to dashboard</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#overview" aria-label="Mr. Fridge home">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-handle"></span>
+          </span>
+          <span>
+            <strong>Mr. Fridge</strong>
+            <small>Smart kitchen</small>
+          </span>
+        </a>
+
+        <nav class="side-nav">
+          <a class="nav-link is-active" href="#overview">
+            <span class="nav-icon nav-icon-grid" aria-hidden="true"></span>
+            Overview
+          </a>
+          <a class="nav-link" href="#inventory">
+            <span class="nav-icon nav-icon-box" aria-hidden="true"></span>
+            Inventory
+          </a>
+          <a class="nav-link" href="#air-quality" data-air-nav hidden>
+            <span class="nav-icon nav-icon-air" aria-hidden="true"></span>
+            Legacy air
+          </a>
+          <a class="nav-link" href="#orders">
+            <span class="nav-icon nav-icon-bag" aria-hidden="true"></span>
+            Orders
+          </a>
+          <a class="nav-link" href="#profile">
+            <span class="nav-icon nav-icon-user" aria-hidden="true"></span>
+            Food profile
+          </a>
+        </nav>
+
+        <div class="privacy-note">
+          <span class="privacy-icon" aria-hidden="true"></span>
+          <div>
+            <strong>Privacy by design</strong>
+            <p>Dark frames stay on the camera phone and never call recognition.</p>
+          </div>
+        </div>
+
+        <div class="hub-status" id="sidebar-hub-status">
+          <span class="status-dot is-neutral" aria-hidden="true"></span>
+          <span>
+            <strong>Checking fridge hub</strong>
+            <small>Local vision hub</small>
+          </span>
+        </div>
+      </aside>
+
+      <main id="main-content" tabindex="-1">
+        <header class="topbar">
+          <div class="page-heading">
+            <p class="eyebrow" id="page-eyebrow">Overview</p>
+            <h1 id="page-title">Your fridge</h1>
+            <p class="page-description" id="page-description">See what changed, check the camera, and keep essentials stocked.</p>
+          </div>
+          <div class="topbar-actions">
+            <span class="demo-badge" id="demo-badge" hidden>Demo mode · no real purchases</span>
+            <p class="last-updated" id="last-updated">Connecting to your fridge…</p>
+            <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh dashboard">
+              <span class="refresh-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </header>
+
+        <div class="connection-banner" id="connection-banner" role="status" hidden>
+          <span class="status-dot is-warning" aria-hidden="true"></span>
+          <span><strong>Fridge hub is unavailable.</strong> Showing the last information we received.</span>
+          <button type="button" class="text-button" id="retry-button">Try again</button>
+        </div>
+
+        <div class="app-view is-active" data-app-view="overview">
+        <section class="hero-grid has-no-air" id="overview" aria-labelledby="overview-title">
+          <h2 class="visually-hidden" id="overview-title">Fridge overview</h2>
+
+          <article class="card fridge-card">
+            <div class="fridge-summary">
+              <div>
+                <p class="section-kicker">Fridge status</p>
+                <h2 id="door-heading">Checking the door</h2>
+                <p class="muted" id="door-description">Waiting for the reed switch and hub.</p>
+              </div>
+              <div class="door-visual is-unknown" id="door-visual" aria-hidden="true">
+                <span class="door-handle"></span>
+                <span class="door-glow"></span>
+              </div>
+            </div>
+
+            <dl class="status-row">
+              <div class="status-item">
+                <dt><span class="status-dot is-neutral" id="door-dot" aria-hidden="true"></span> Door</dt>
+                <dd id="door-status">Unknown</dd>
+              </div>
+              <div class="status-item">
+                <dt><span class="status-dot is-neutral" id="camera-dot" aria-hidden="true"></span> Camera</dt>
+                <dd id="camera-status">Unknown</dd>
+              </div>
+              <div class="status-item">
+                <dt><span class="status-dot is-neutral" id="system-dot" aria-hidden="true"></span> Monitor</dt>
+                <dd id="system-status">Connecting</dd>
+              </div>
+            </dl>
+
+            <div class="card-actions">
+              <button class="button button-primary" id="door-cycle-button" type="button">
+                Open demo fridge
+              </button>
+              <p class="microcopy" id="door-action-copy">Start a supervised session to watch and recognize changes.</p>
+            </div>
+          </article>
+
+          <article class="card air-summary-card" id="air-summary-card" aria-labelledby="air-summary-title" hidden>
+            <div class="card-heading">
+              <div>
+                <p class="section-kicker">Optional legacy accessory</p>
+                <h2 id="air-summary-title">Air telemetry</h2>
+              </div>
+              <span class="pill pill-neutral" id="air-label">Waiting</span>
+            </div>
+
+            <div
+              class="risk-gauge is-unknown"
+              id="risk-gauge"
+              role="img"
+              aria-label="Air anomaly risk is unavailable"
+              style="--risk: 0"
+            >
+              <div class="risk-gauge-inner">
+                <strong id="risk-value">—</strong>
+                <span>risk score</span>
+              </div>
+            </div>
+
+            <p class="risk-message" id="risk-message">Shown only when a compatible legacy air-sensing node reports data.</p>
+            <div class="air-facts" aria-label="Air quality details">
+              <div><span>Temperature</span><strong id="temperature-value">—</strong></div>
+              <div><span>Humidity</span><strong id="humidity-value">—</strong></div>
+              <div><span>Last sample</span><strong id="sample-age">—</strong></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="section camera-section" id="camera" aria-labelledby="camera-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Camera</p>
+              <h2 id="camera-title">Live fridge view</h2>
+              <p class="muted">Watch an active session or use this phone as the fridge camera.</p>
+            </div>
+            <span class="camera-privacy-label"><span class="status-dot is-good" aria-hidden="true"></span> Viewer mode · camera permission off</span>
+          </div>
+
+          <div class="camera-grid">
+            <article class="card camera-view-card" id="live-view-card" aria-labelledby="live-view-title">
+              <div class="card-heading">
+                <div>
+                  <p class="section-kicker">Current session</p>
+                  <h3 id="live-view-title">Live view</h3>
+                </div>
+                <span class="pill pill-neutral" id="live-view-state">Sleeping</span>
+              </div>
+              <div class="camera-stage" id="live-preview-stage">
+                <img id="live-preview-image" alt="Latest live refrigerator camera frame" hidden />
+                <div class="detection-overlay" id="live-detection-overlay" aria-label="Recognized items" hidden></div>
+                <div class="camera-stage-empty" id="live-preview-empty">
+                  <span class="camera-lens-icon" aria-hidden="true"></span>
+                  <strong>Camera asleep</strong>
+                  <p>Live frames appear only during an active open-door session.</p>
+                </div>
+                <span class="camera-on-indicator" id="live-camera-indicator" hidden><i aria-hidden="true"></i><span id="live-camera-indicator-label">Live</span></span>
+              </div>
+              <div class="camera-card-footer">
+                <p id="live-preview-status" role="status">No frames are being requested.</p>
+                <div class="camera-action-row">
+                  <button class="button button-secondary" id="scan-live-frame" type="button" disabled>Recognize now</button>
+                  <button class="button button-secondary" id="toggle-live-view" type="button">Watch live</button>
+                </div>
+              </div>
+              <div class="recognition-result" id="recognition-result" role="status" aria-live="polite" hidden>
+                <div class="recognition-result-heading">
+                  <span class="status-dot is-neutral" id="recognition-result-dot" aria-hidden="true"></span>
+                  <strong id="recognition-result-title">Waiting for recognition</strong>
+                </div>
+                <p id="recognition-result-copy"></p>
+                <ul id="recognition-result-changes"></ul>
+                <a class="text-button" href="#inventory" id="view-recognized-inventory">View updated inventory</a>
+              </div>
+            </article>
+
+            <article class="card phone-node-card" aria-labelledby="phone-node-title">
+              <div class="card-heading">
+                <div>
+                  <p class="section-kicker">Camera source</p>
+                  <h3 id="phone-node-title">Phone camera node</h3>
+                </div>
+                <span class="pill pill-neutral" id="phone-node-pill">Viewer</span>
+              </div>
+
+              <div class="phone-node-summary">
+                <span class="phone-outline" aria-hidden="true"><i></i></span>
+                <div>
+                  <strong id="phone-node-heading">This phone is a viewer</strong>
+                  <p id="phone-node-copy">Mr. Fridge has not requested access to this phone’s camera.</p>
+                </div>
+              </div>
+
+              <div class="phone-setup-panel" id="phone-setup-panel" hidden>
+                <div class="camera-setup-message" id="camera-setup-message" role="status">
+                  <strong>Use this phone as the fridge camera</strong>
+                  <p>It prefers the rear 0.5× lens. A low-resolution light check stays on locally; images leave the phone only after the fridge turns bright. Microphone access is never requested.</p>
+                </div>
+                <video id="phone-camera-preview" autoplay muted playsinline hidden></video>
+                <div class="inline-actions">
+                  <button class="button button-primary" id="enable-phone-camera" type="button">Allow camera &amp; arm</button>
+                  <button class="button button-secondary" id="cancel-phone-setup" type="button">Cancel</button>
+                </div>
+              </div>
+
+              <div class="phone-node-actions" id="phone-node-actions">
+                <button class="button button-primary" id="use-phone-camera" type="button">Use this phone as camera</button>
+                <button class="button button-secondary" id="stop-phone-camera" type="button" hidden>Stop camera node</button>
+              </div>
+              <div class="phone-light-monitor" id="phone-light-monitor" hidden>
+                <div><strong>Automatic fridge light</strong><span id="phone-light-state">Calibrating</span></div>
+                <span class="phone-light-meter" aria-hidden="true"><i id="phone-light-meter-fill"></i></span>
+                <p id="phone-light-copy">Put the phone inside, close the fridge, and keep this page open.</p>
+              </div>
+              <p class="camera-node-status" id="phone-node-status" role="status">Viewer mode never asks for camera permission.</p>
+            </article>
+          </div>
+
+          <article class="card demo-controls" id="demo-controls" aria-labelledby="demo-controls-title" hidden>
+            <div>
+              <span class="demo-kicker" id="test-controls-kicker">DEMO</span>
+              <strong id="demo-controls-title">Walk through the hardware states</strong>
+              <p id="test-controls-copy">These controls simulate the magnetic door contact used by the ESP32-S3.</p>
+            </div>
+            <div class="demo-button-row">
+              <button class="button button-secondary" id="simulate-door-open" type="button">Open door</button>
+              <button class="button button-secondary" id="simulate-door-close" type="button">Close door</button>
+              <button class="button button-primary" id="simulate-full-scan" type="button">Run demo scan (mock)</button>
+            </div>
+          </article>
+        </section>
+        </div>
+
+        <section class="section app-view" data-app-view="air-quality" id="air-quality" aria-labelledby="air-quality-title" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Optional legacy accessory</p>
+              <h2 id="air-quality-title">Six-channel air telemetry</h2>
+              <p class="muted">This section appears only when a compatible older MQ sensor node reports real readings.</p>
+            </div>
+            <div class="legend" aria-label="Sensor state legend">
+              <span><i class="status-dot is-good" aria-hidden="true"></i> Normal</span>
+              <span><i class="status-dot is-warning" aria-hidden="true"></i> Elevated</span>
+              <span><i class="status-dot is-danger" aria-hidden="true"></i> High</span>
+            </div>
+          </div>
+          <div class="sensor-grid" id="sensor-grid" aria-live="polite"></div>
+        </section>
+
+        <div class="content-grid app-view" data-app-view="inventory">
+          <section class="section card content-card inventory-section" id="inventory" aria-labelledby="inventory-title">
+            <div class="card-heading card-heading-wrap">
+              <div>
+                <p class="section-kicker">Inventory</p>
+                <h2 id="inventory-title">What’s inside</h2>
+                <p class="muted">Items confirmed across recent camera frames.</p>
+              </div>
+              <div class="inventory-tools">
+                <label class="search-field">
+                  <span class="visually-hidden">Filter inventory</span>
+                  <span class="search-icon" aria-hidden="true"></span>
+                  <input id="inventory-search" type="search" placeholder="Find an item" autocomplete="off" />
+                </label>
+                <span class="count-pill" id="inventory-count">0 items</span>
+              </div>
+            </div>
+            <div class="inventory-list" id="inventory-list" aria-live="polite">
+              <div class="empty-state compact">
+                <span class="empty-icon" aria-hidden="true"></span>
+                <p>Waiting for the first fridge scan.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section card content-card alerts-section" id="alerts" aria-labelledby="alerts-title">
+            <div class="card-heading">
+              <div>
+                <p class="section-kicker">Needs attention</p>
+                <h2 id="alerts-title">Alerts</h2>
+              </div>
+              <span class="count-pill" id="alert-count">0 open</span>
+            </div>
+            <div class="alert-list" id="alert-list" aria-live="polite">
+              <div class="empty-state compact">
+                <span class="check-icon" aria-hidden="true"></span>
+                <p>No open alerts.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="section card content-card orders-section app-view" data-app-view="orders" id="orders" aria-labelledby="orders-title">
+          <div class="card-heading card-heading-wrap">
+            <div>
+              <p class="section-kicker">Orders</p>
+              <h2 id="orders-title">Grocery queue</h2>
+              <p class="muted">The assistant can prepare a basket. Purchases follow your approval setting below.</p>
+            </div>
+            <div class="ordering-mode" id="ordering-mode">
+              <span class="status-dot is-neutral" aria-hidden="true"></span>
+              <span><strong>Approval required</strong><small>Autonomous ordering is off</small></span>
+            </div>
+          </div>
+          <div class="order-list" id="order-list" aria-live="polite">
+            <div class="empty-state">
+              <span class="bag-empty-icon" aria-hidden="true"></span>
+              <strong>Your grocery queue is clear</strong>
+              <p>Suggested restocks and placed orders will show up here.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section profile-section app-view" data-app-view="profile" id="profile" aria-labelledby="profile-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Preferences</p>
+              <h2 id="profile-title">Food profile and limits</h2>
+              <p class="muted">Set your goals once. Mr. Fridge uses them for suggestions and every policy check.</p>
+            </div>
+          </div>
+
+          <form class="profile-form" id="profile-form">
+            <div class="profile-window-list">
+              <details class="card profile-window" open>
+                <summary>
+                  <span class="profile-window-icon" aria-hidden="true">01</span>
+                  <span><strong>Goals &amp; eating style</strong><small>Your priorities and everyday preferences</small></span>
+                  <span class="profile-window-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-window-body">
+                  <label class="field">
+                    <span>Your name</span>
+                    <input id="profile-name" name="display_name" type="text" autocomplete="name" placeholder="How should we greet you?" />
+                  </label>
+                  <div class="field">
+                    <span>What should Mr. Fridge help with?</span>
+                    <input id="food-goals" name="goals" type="hidden" />
+                    <div class="tap-choice-grid" id="profile-goal-options" aria-label="Food goals"></div>
+                    <label class="inline-other-field"><span>Something else</span><input id="profile-goals-other" type="text" placeholder="Add another goal" /></label>
+                  </div>
+                  <div class="field">
+                    <span>Eating style <small>(optional)</small></span>
+                    <input id="food-preferences" name="diets" type="hidden" />
+                    <div class="tap-choice-grid compact" id="profile-diet-options" aria-label="Diet preferences"></div>
+                    <label class="inline-other-field"><span>Other preference</span><input id="profile-diets-other" type="text" placeholder="e.g. low sodium" /></label>
+                  </div>
+                </div>
+              </details>
+
+              <details class="card profile-window">
+                <summary>
+                  <span class="profile-window-icon" aria-hidden="true">02</span>
+                  <span><strong>Allergies &amp; dislikes</strong><small>Food that must be blocked or avoided</small></span>
+                  <span class="profile-window-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-window-body">
+                  <label class="field">
+                    <span>Food allergy answer</span>
+                    <select id="allergen-status" name="allergen_status">
+                      <option value="unknown">Choose an answer</option>
+                      <option value="none">No known food allergies</option>
+                      <option value="provided">I have food allergies</option>
+                    </select>
+                    <small>A clear answer is required before automatic ordering can be enabled.</small>
+                  </label>
+                  <div class="field" id="profile-allergens-field">
+                    <span>Tap every allergy that applies</span>
+                    <input id="allergens" name="allergens" type="hidden" />
+                    <div class="food-icon-grid" id="profile-allergen-options" aria-label="Common food allergens"></div>
+                    <label class="inline-other-field"><span>Other allergy</span><input id="profile-allergens-other" type="text" placeholder="Type another food" /></label>
+                  </div>
+                  <label class="field">
+                    <span>Foods you dislike <small>(optional)</small></span>
+                    <input id="dislikes" name="dislikes" type="text" placeholder="e.g. olives, blue cheese" />
+                  </label>
+                </div>
+              </details>
+
+              <details class="card profile-window">
+                <summary>
+                  <span class="profile-window-icon" aria-hidden="true">03</span>
+                  <span><strong>Staples</strong><small>How much of each essential to keep</small></span>
+                  <span class="profile-window-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-window-body">
+                  <input id="staples" name="staples" type="hidden" />
+                  <div class="staple-presets" id="profile-staple-presets" aria-label="Quick-add common staples"></div>
+                  <div class="staple-editor" id="profile-staple-editor" aria-live="polite"></div>
+                  <details class="custom-item-panel">
+                    <summary>+ Add a custom staple</summary>
+                    <div class="custom-item-fields">
+                      <label class="field field-wide"><span>Item name</span><input id="profile-staple-name" type="text" placeholder="e.g. oat milk" /></label>
+                      <label class="field"><span>Keep</span><input id="profile-staple-quantity" type="number" min="1" max="24" value="1" inputmode="numeric" /></label>
+                      <label class="field"><span>Unit</span><select id="profile-staple-unit"></select></label>
+                      <label class="field field-wide"><span>Category</span><select id="profile-staple-category"></select></label>
+                      <button class="button button-secondary field-wide" id="profile-add-staple" type="button">Add staple</button>
+                    </div>
+                  </details>
+                </div>
+              </details>
+
+              <details class="card profile-window">
+                <summary>
+                  <span class="profile-window-icon" aria-hidden="true">04</span>
+                  <span><strong>Budget &amp; location</strong><small>Simple limits for local grocery prices</small></span>
+                  <span class="profile-window-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-window-body form-grid">
+                  <label class="field">
+                    <span>Currency</span>
+                    <select id="profile-currency" name="currency">
+                      <option value="USD">USD · $</option>
+                      <option value="EUR">EUR · €</option>
+                      <option value="GBP">GBP · £</option>
+                      <option value="KZT">KZT · ₸</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Postal code</span>
+                    <input id="postal-code" name="location_postal_code" type="text" autocomplete="postal-code" maxlength="16" placeholder="94103" />
+                  </label>
+                  <label class="field">
+                    <span>Monthly grocery budget</span>
+                    <span class="input-prefix"><span class="currency-symbol" aria-hidden="true">$</span><input id="monthly-budget" name="monthly_grocery_budget" type="number" min="1" step="1" inputmode="decimal" placeholder="600" /></span>
+                  </label>
+                  <label class="field">
+                    <span>Maximum price for one item</span>
+                    <span class="input-prefix"><span class="currency-symbol" aria-hidden="true">$</span><input id="max-item-price" name="max_item_price" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="15" /></span>
+                  </label>
+                </div>
+              </details>
+
+              <details class="card profile-window">
+                <summary>
+                  <span class="profile-window-icon" aria-hidden="true">05</span>
+                  <span><strong>Ordering permission</strong><small>Review every basket or allow safe routines</small></span>
+                  <span class="profile-window-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-window-body">
+                  <div class="field">
+                    <span>Categories allowed for automatic orders</span>
+                    <input id="allowed-categories" name="allowed_categories" type="hidden" />
+                    <div class="tap-choice-grid compact" id="profile-category-options" aria-label="Allowed order categories"></div>
+                  </div>
+                  <label class="switch-row" for="autonomous-ordering">
+                    <span>
+                      <strong>Allow orders without review</strong>
+                      <small id="autonomy-description">Off — every basket needs your approval</small>
+                    </span>
+                    <span class="switch">
+                      <input id="autonomous-ordering" name="auto_order_enabled" type="checkbox" />
+                      <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                    </span>
+                  </label>
+                  <label class="field autonomy-limit" id="autonomy-limit-field">
+                    <span>Maximum total per grocery order</span>
+                    <span class="input-prefix"><span class="currency-symbol" aria-hidden="true">$</span><input id="max-order-amount" name="max_order_total" type="number" min="1" step="0.01" inputmode="decimal" placeholder="40" /></span>
+                  </label>
+                  <div class="permission-note">
+                    <span aria-hidden="true">i</span>
+                    <p>Unavailable items, allergy conflicts, and over-budget carts are blocked before checkout.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <div class="form-actions">
+              <p id="profile-status" role="status"></p>
+              <button class="button button-primary" id="save-profile-button" type="submit">Save changes</button>
+            </div>
+          </form>
+        </section>
+
+        <footer>
+          <p>Mr. Fridge tracks door-triggered camera events and inventory changes; always inspect food before eating.</p>
+          <p>Camera events and optional accessory readings stay on your local hub unless a connected service needs them.</p>
+          <p id="storage-usage">Media storage usage is loading…</p>
+        </footer>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a class="is-active" href="#overview"><span class="nav-icon nav-icon-grid" aria-hidden="true"></span>Home</a>
+      <a href="#inventory"><span class="nav-icon nav-icon-box" aria-hidden="true"></span>Food</a>
+      <a href="#air-quality" data-air-nav hidden><span class="nav-icon nav-icon-air" aria-hidden="true"></span>Legacy air</a>
+      <a href="#orders"><span class="nav-icon nav-icon-bag" aria-hidden="true"></span>Orders</a>
+      <a href="#profile"><span class="nav-icon nav-icon-user" aria-hidden="true"></span>Profile</a>
+    </nav>
+
+    <div class="onboarding-overlay" id="onboarding-overlay" hidden>
+      <section class="onboarding-dialog" role="dialog" aria-modal="true" aria-labelledby="onboarding-dialog-title">
+        <header class="onboarding-header">
+          <a class="brand onboarding-brand" href="#overview" aria-label="Mr. Fridge">
+            <span class="brand-mark" aria-hidden="true"><span class="brand-handle"></span></span>
+            <span><strong id="onboarding-dialog-title">Set up your fridge</strong><small>About three minutes</small></span>
+          </a>
+          <button class="text-button" id="dismiss-onboarding" type="button">Set up later</button>
+        </header>
+
+        <div class="onboarding-progress" aria-label="Onboarding progress">
+          <span id="onboarding-step-label">Step 1 of 5</span>
+          <div aria-hidden="true"><span id="onboarding-progress-bar" style="width:20%"></span></div>
+        </div>
+
+        <form id="onboarding-form">
+          <div class="onboarding-step" data-onboarding-step="0">
+            <p class="section-kicker">Make it yours</p>
+            <h2 id="onboarding-title">What should your fridge help with?</h2>
+            <p class="onboarding-lead">Start with a goal. You can refine every detail later.</p>
+            <label class="field">
+              <span>Your name</span>
+              <input id="onboarding-name" type="text" autocomplete="name" placeholder="How should we greet you?" />
+            </label>
+            <div class="choice-grid" aria-label="Food goal choices">
+              <label class="choice-card"><input type="checkbox" name="onboarding_goal" value="Reduce food waste" /><span><strong>Reduce waste</strong><small>Use food before buying more</small></span></label>
+              <label class="choice-card"><input type="checkbox" name="onboarding_goal" value="Keep staples stocked" /><span><strong>Keep staples stocked</strong><small>Track everyday essentials</small></span></label>
+              <label class="choice-card"><input type="checkbox" name="onboarding_goal" value="Stay on budget" /><span><strong>Stay on budget</strong><small>Keep every basket within limits</small></span></label>
+              <label class="choice-card"><input type="checkbox" name="onboarding_goal" value="Eat toward my goals" /><span><strong>Eat toward a goal</strong><small>Guide suggestions with preferences</small></span></label>
+            </div>
+            <div class="field">
+              <span>Eating style <small>(optional)</small></span>
+              <input id="onboarding-diets" type="hidden" />
+              <div class="tap-choice-grid compact" id="onboarding-diet-options" aria-label="Diet preferences"></div>
+              <label class="inline-other-field"><span>Other preference</span><input id="onboarding-diets-other" type="text" placeholder="e.g. low sodium" /></label>
+            </div>
+          </div>
+
+          <div class="onboarding-step" data-onboarding-step="1" hidden>
+            <p class="section-kicker">Safety boundary</p>
+            <h2>Tell us about allergens</h2>
+            <p class="onboarding-lead">Choose one explicit answer. Skipping is not treated as “none.”</p>
+            <div class="allergen-choice-group">
+              <label class="choice-card"><input type="radio" name="onboarding_allergen_status" value="none" /><span><strong>No known allergens</strong><small>Routine policy checks can proceed</small></span></label>
+              <label class="choice-card"><input type="radio" name="onboarding_allergen_status" value="provided" /><span><strong>I have allergens to list</strong><small>Conflicting products will be blocked</small></span></label>
+            </div>
+            <div class="field" id="onboarding-allergens-field" hidden>
+              <span>Tap every allergy that applies</span>
+              <input id="onboarding-allergens" type="hidden" />
+              <div class="food-icon-grid" id="onboarding-allergen-options" aria-label="Common food allergens"></div>
+              <label class="inline-other-field"><span>Other allergy</span><input id="onboarding-allergens-other" type="text" placeholder="Type another food" /></label>
+            </div>
+            <label class="field">
+              <span>Foods you dislike <small>(optional)</small></span>
+              <input id="onboarding-dislikes" type="text" placeholder="Olives, blue cheese" />
+            </label>
+            <p class="onboarding-error" id="onboarding-allergen-error" role="alert"></p>
+          </div>
+
+          <div class="onboarding-step" data-onboarding-step="2" hidden>
+            <p class="section-kicker">Your essentials</p>
+            <h2>What should stay stocked?</h2>
+            <p class="onboarding-lead">Start with the common items below. Tap + or − to choose how many should always be available.</p>
+            <input id="onboarding-staples" type="hidden" />
+            <div class="staple-presets" id="onboarding-staple-presets" aria-label="Quick-add common staples"></div>
+            <div class="staple-editor" id="onboarding-staple-editor" aria-live="polite"></div>
+            <details class="custom-item-panel">
+              <summary>+ Add something else</summary>
+              <div class="custom-item-fields">
+                <label class="field field-wide"><span>Item name</span><input id="onboarding-staple-name" type="text" placeholder="e.g. oat milk" /></label>
+                <label class="field"><span>Keep</span><input id="onboarding-staple-quantity" type="number" min="1" max="24" value="1" inputmode="numeric" /></label>
+                <label class="field"><span>Unit</span><select id="onboarding-staple-unit"></select></label>
+                <label class="field field-wide"><span>Category</span><select id="onboarding-staple-category"></select></label>
+                <button class="button button-secondary field-wide" id="onboarding-add-staple" type="button">Add staple</button>
+              </div>
+            </details>
+          </div>
+
+          <div class="onboarding-step" data-onboarding-step="3" hidden>
+            <p class="section-kicker">Spending guardrails</p>
+            <h2>Set limits before a cart is built</h2>
+            <p class="onboarding-lead">Two answers are enough. We apply safe defaults to the detailed limits, and you can change them anytime.</p>
+            <input id="onboarding-currency" type="hidden" value="USD" />
+            <div class="form-grid onboarding-form-grid">
+              <label class="field"><span>Postal code</span><input id="onboarding-postal" type="text" autocomplete="postal-code" inputmode="numeric" placeholder="94103" /></label>
+              <label class="field"><span>Monthly grocery budget</span><span class="input-prefix"><span class="currency-symbol" aria-hidden="true">$</span><input id="onboarding-monthly-budget" type="number" min="1" step="1" value="600" inputmode="decimal" /></span></label>
+            </div>
+            <details class="advanced-limits">
+              <summary>Adjust per-item and per-order limits</summary>
+              <div class="form-grid onboarding-form-grid">
+                <label class="field"><span>Maximum price for one item</span><span class="input-prefix"><span class="currency-symbol" aria-hidden="true">$</span><input id="onboarding-item-limit" type="number" min="0.01" step="0.01" value="15" inputmode="decimal" /></span></label>
+                <label class="field"><span>Maximum order total</span><span class="input-prefix"><span class="currency-symbol" aria-hidden="true">$</span><input id="onboarding-order-limit" type="number" min="1" step="0.01" value="40" inputmode="decimal" /></span></label>
+              </div>
+            </details>
+          </div>
+
+          <div class="onboarding-step" data-onboarding-step="4" hidden>
+            <p class="section-kicker">Purchase permission</p>
+            <h2>You stay in control</h2>
+            <p class="onboarding-lead">The assistant may prepare a basket. Deterministic policy—not the LLM—controls checkout.</p>
+            <div class="permission-options">
+              <label class="permission-option is-selected"><input type="radio" name="onboarding_ordering" value="review" checked /><span><strong>Review every order</strong><small>Recommended · every basket waits for approval</small></span></label>
+              <label class="permission-option"><input type="radio" name="onboarding_ordering" value="autonomous" /><span><strong>Automatic within rules</strong><small>Only confirmed staples within all limits</small></span></label>
+            </div>
+            <div class="onboarding-summary" id="onboarding-summary"></div>
+          </div>
+
+          <footer class="onboarding-actions">
+            <button class="button button-secondary" id="onboarding-back" type="button" hidden>Back</button>
+            <p id="onboarding-form-status" role="status"></p>
+            <button class="button button-primary" id="onboarding-next" type="button">Continue</button>
+          </footer>
+        </form>
+      </section>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+[Unit]
+Description=Mr. Fridge edge monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mrfridge
+Group=mrfridge
+WorkingDirectory=/opt/mr-fridge
+EnvironmentFile=-/opt/mr-fridge/.env
+ExecStart=/opt/mr-fridge/.venv/bin/mr-fridge
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/mr-fridge/data /opt/mr-fridge/captures
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,64 @@
+{
+  "detections": [
+    {
+      "bbox": {
+        "x1": 0.608,
+        "x2": 0.999,
+        "y1": 0.001,
+        "y2": 0.401
+      },
+      "confidence": 0.8,
+      "estimated_days_remaining": null,
+      "estimated_purchase_date": "2026-07-19",
+      "name": "milk carton",
+      "quantity": 3,
+      "spoilage_risk": "unknown",
+      "unit": "carton"
+    },
+    {
+      "bbox": {
+        "x1": 0.001,
+        "x2": 0.499,
+        "y1": 0.608,
+        "y2": 0.901
+      },
+      "confidence": 0.9,
+      "estimated_days_remaining": null,
+      "estimated_purchase_date": "2026-07-17",
+      "name": "banana",
+      "quantity": 1,
+      "spoilage_risk": "unknown",
+      "unit": "unit"
+    },
+    {
+      "bbox": {
+        "x1": 0.399,
+        "x2": 0.801,
+        "y1": 0.699,
+        "y2": 0.999
+      },
+      "confidence": 0.9,
+      "estimated_days_remaining": null,
+      "estimated_purchase_date": "2026-07-19",
+      "name": "cream cheese",
+      "quantity": 1,
+      "spoilage_risk": "unknown",
+      "unit": "container"
+    },
+    {
+      "bbox": {
+        "x1": 0.001,
+        "x2": 0.399,
+        "y1": 0.849,
+        "y2": 0.999
+      },
+      "confidence": 0.7,
+      "estimated_days_remaining": null,
+      "estimated_purchase_date": "2026-07-19",
+      "name": "leftover container",
+      "quantity": 1,
+      "spoilage_risk": "unknown",
+      "unit": "container"
+    }
+  ]
+}

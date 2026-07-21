@@ -1,0 +1,42 @@
+{
+  "image": "sample-0020-phone.jpg",
+  "adjudication": "Manually fixed from visible pixels before the three-run open-vocabulary gate. Hidden contents are excluded.",
+  "items": [
+    {
+      "canonical_name": "milk carton",
+      "quantity": 2,
+      "visible_evidence": "one flexible dairy package in the door and one capped white dairy bottle on the shelf"
+    },
+    {
+      "canonical_name": "banana",
+      "quantity": 1,
+      "visible_evidence": "dark-skinned banana across the lower-left shelf; identity confirmed by the fridge owner"
+    },
+    {
+      "canonical_name": "cheese",
+      "quantity": 1,
+      "visible_evidence": "Hochland cream-cheese tub in the lower center"
+    },
+    {
+      "canonical_name": "berries",
+      "quantity": 1,
+      "visible_evidence": "clear strawberry clamshell in the lower-left foreground"
+    },
+    {
+      "canonical_name": "bell peppers",
+      "quantity": 1,
+      "visible_evidence": "clear bag with yellow, red, and green bell peppers"
+    },
+    {
+      "canonical_name": "ketchup",
+      "quantity": 1,
+      "visible_evidence": "partially visible ketchup bottle at the lower-right edge"
+    },
+    {
+      "canonical_name": "leftover container",
+      "quantity": 1,
+      "visible_evidence": "lidded handled food container at the back of the shelf"
+    }
+  ],
+  "total_instances": 8
+}
